@@ -12,7 +12,7 @@
   {% endif %}
   {% if document.basics.location %}
     {% if not ns.first %}<span class="contact-sep">·</span>{% endif %}
-    <span>{{ document.basics.location }}</span>
+    <span>{{ document.basics.location | inline_markdown }}</span>
     {% set ns.first = false %}
   {% endif %}
   {% if document.basics.syncques_url %}
@@ -37,7 +37,7 @@
       {% if favicon %}
         <img src="{{ favicon }}" alt="" class="resume-link-icon" width="12" height="12" />
       {% endif %}
-      <span>{{ resume_link_label(platform, url, fallback) }}</span>
+      <span>{{ resume_link_label(platform, url, fallback) | inline_markdown }}</span>
     </a>
   {% endif %}
 {% endmacro %}

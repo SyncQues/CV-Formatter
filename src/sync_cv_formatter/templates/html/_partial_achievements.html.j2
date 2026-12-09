@@ -5,9 +5,9 @@
       <article class="entry">
         <div class="entry-header">
           <div class="entry-heading">
-            <h3 class="entry-title">{{ ach.title }}</h3>
+            <h3 class="entry-title">{{ ach.title | inline_markdown }}</h3>
             {% if ach.organization %}
-              <p class="entry-meta">{{ ach.organization }}</p>
+              <p class="entry-meta">{{ ach.organization | inline_markdown }}</p>
             {% endif %}
           </div>
           {% if ach.date_earned %}
@@ -15,7 +15,7 @@
           {% endif %}
         </div>
         {% if ach.description %}
-          <p class="entry-detail">{{ ach.description }}</p>
+          {{ ach.description | resume_markdown('entry-detail') }}
         {% endif %}
         {% if ach.credential_url %}
           <div class="entry-links">
