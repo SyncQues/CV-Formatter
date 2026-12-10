@@ -96,6 +96,10 @@ uv add --editable ../CV-Formatter
 - **MINOR** — template/CSS changes or new optional fields
 - **PATCH** — bug fixes
 
+### 1.5.1 notes
+
+- Render stored TipTap markdown as HTML (bold, italic, strike, code, links, lists, headings, quotes, rules, tables, and task checkboxes) instead of printing the markers. Unsafe HTML and unsafe URLs stay escaped.
+
 ### 1.5.0 notes
 
 - **20 templates** via catalog SoT (`list_templates()` / `ResumeTemplateMeta`), including a creative batch and a `premium` flag for product UI.
