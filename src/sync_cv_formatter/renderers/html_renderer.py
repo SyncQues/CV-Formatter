@@ -5,6 +5,11 @@ from urllib.parse import urlparse
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from sync_cv_formatter.catalog import is_experience_first
+from sync_cv_formatter.renderers.markdown import (
+    description_body,
+    inline_markdown,
+    resume_markdown,
+)
 from sync_cv_formatter.schemas.resume_document import (
     BUILTIN_BODY_SECTION_IDS,
     DEFAULT_BODY_SECTION_ORDER,
@@ -187,11 +192,20 @@ def _get_template_env(template_id: ResumeTemplateId) -> Environment:
         loader=FileSystemLoader(
             [str(template_dir), str(HTML_TEMPLATES_DIR)],
         ),
-        autoescape=select_autoescape(["html", "xml"]),
+        # ``.html.j2`` does not end with ``.html``, so the default extension
+        # list left these templates unescaped. User text must be escaped;
+        # markdown filters return Markup and stay as real tags.
+        autoescape=select_autoescape(
+            enabled_extensions=("html", "htm", "xml", "html.j2", "xml.j2"),
+            default=True,
+        ),
     )
     env.filters["format_resume_date"] = _format_resume_date
     env.filters["format_external_url"] = _format_external_url
     env.filters["resume_favicon_url"] = _resume_favicon_url
+    env.filters["inline_markdown"] = inline_markdown
+    env.filters["resume_markdown"] = resume_markdown
+    env.filters["description_body"] = description_body
     env.globals["resume_link_label"] = _resume_link_label
     return env
 

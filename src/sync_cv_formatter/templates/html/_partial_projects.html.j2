@@ -4,7 +4,7 @@
     {% for proj in document.sections.projects %}
       <article class="entry">
         <div class="entry-header">
-          <h3 class="entry-title">{{ proj.title }}</h3>
+          <h3 class="entry-title">{{ proj.title | inline_markdown }}</h3>
           {% if proj.repository_url or proj.project_url %}
             <div class="entry-links">
               {% if proj.repository_url %}
@@ -17,17 +17,10 @@
           {% endif %}
         </div>
         {% if proj.description %}
-          <ul class="entry-bullets">
-            {% for line in proj.description.replace('\\n', '\n').split('\n') %}
-              {% set bullet = line.strip().lstrip('•').lstrip('-').lstrip('–').strip() %}
-              {% if bullet %}
-                <li>{{ bullet }}</li>
-              {% endif %}
-            {% endfor %}
-          </ul>
+          {{ proj.description | description_body }}
         {% endif %}
         {% if proj.technologies %}
-          <p class="entry-detail"><em>Technologies:</em> {{ proj.technologies | join(', ') }}</p>
+          <p class="entry-detail"><span class="entry-kicker">Technologies:</span> {{ proj.technologies | join(', ') | inline_markdown }}</p>
         {% endif %}
       </article>
     {% endfor %}

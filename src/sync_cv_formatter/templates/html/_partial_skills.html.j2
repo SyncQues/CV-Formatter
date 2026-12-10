@@ -5,12 +5,12 @@
       <div class="skills-block">
         {% for category, skills in document.sections.skills.categorized.items() %}
           {% if skills %}
-            <p class="skill-line"><strong>{{ category }}:</strong> {{ skills | join(', ') }}</p>
+            <p class="skill-line"><strong>{{ category | inline_markdown }}:</strong> {% for skill in skills %}{% if not loop.first %}, {% endif %}{{ skill | inline_markdown }}{% endfor %}</p>
           {% endif %}
         {% endfor %}
       </div>
     {% elif document.sections.skills.flat %}
-      <p class="skill-inline">{{ document.sections.skills.flat | join(' · ') }}</p>
+      <p class="skill-inline">{% for skill in document.sections.skills.flat %}{% if not loop.first %} · {% endif %}{{ skill | inline_markdown }}{% endfor %}</p>
     {% endif %}
   </section>
 {% endif %}

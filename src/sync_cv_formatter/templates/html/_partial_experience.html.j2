@@ -6,7 +6,7 @@
         <div class="entry-header">
           <div class="entry-heading">
             <h3 class="entry-title">
-              {{ exp.title }}{% if exp.company %} at {{ exp.company }}{% endif %}{% if exp.location %}, {{ exp.location }}{% endif %}
+              {{ exp.title | inline_markdown }}{% if exp.company %} at {{ exp.company | inline_markdown }}{% endif %}{% if exp.location %}, {{ exp.location | inline_markdown }}{% endif %}
             </h3>
           </div>
           {% if exp.start_date or exp.end_date %}
@@ -16,14 +16,7 @@
           {% endif %}
         </div>
         {% if exp.description %}
-          <ul class="entry-bullets">
-            {% for line in exp.description.replace('\\n', '\n').split('\n') %}
-              {% set bullet = line.strip().lstrip('•').lstrip('-').lstrip('–').strip() %}
-              {% if bullet %}
-                <li>{{ bullet }}</li>
-              {% endif %}
-            {% endfor %}
-          </ul>
+          {{ exp.description | description_body }}
         {% endif %}
       </article>
     {% endfor %}

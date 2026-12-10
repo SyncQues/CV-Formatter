@@ -3,7 +3,7 @@
 {% if document.basics.summary %}
   <section class="resume-section" data-resume-section="basics">
     <h2 class="resume-section-title">Professional Summary</h2>
-    <p class="resume-summary">{{ document.basics.summary }}</p>
+    {{ document.basics.summary | resume_markdown('resume-summary') }}
   </section>
 {% endif %}
 
